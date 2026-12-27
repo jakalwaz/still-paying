@@ -1,0 +1,15 @@
+{
+  "name": "still-paying",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test",
+    "measure": "node test/measure.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/m-plus-rounded-1c": "^5.0.0",
+    "esbuild": "^0.28.2"
+  }
+}
