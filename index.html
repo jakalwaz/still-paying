@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Still paying?</title>
+<meta name="description" content="Find the subscriptions you forgot about, from a bank or card statement you export yourself. Nothing is uploaded.">
+<meta name="theme-color" content="#cfe2de">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='none' stroke='%2312303a' stroke-width='7' d='M7 11c0-5 4-7 9-7s9 3 9 7c0 5-9 4-9 9'/%3E%3Cpath fill='%231d86bd' d='M16 23c2 3 3 4 3 5a3 3 0 0 1-6 0c0-1 1-2 3-5z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/m-plus-rounded-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body data-view="start">
+<svg width="0" height="0" aria-hidden="true" class="defs">
+  <symbol id="wheel" viewBox="-50 -50 100 100">
+    <g fill="none" stroke="var(--ink)" stroke-linecap="round"><circle r="37" stroke-width="22"/><path stroke-width="19" d="M0-34V34M-29-17 29 17M-29 17 29-17"/></g>
+    <g fill="none" stroke="var(--red)" stroke-linecap="round"><circle r="37" stroke-width="13"/><path stroke-width="10" d="M0-34V34M-29-17 29 17M-29 17 29-17"/></g>
+    <circle r="11" fill="var(--brass)" stroke="var(--ink)" stroke-width="4"/>
+  </symbol>
+</svg>
+
+<main id="start">
+  <div class="pitch">
+    <h1 aria-label="Still paying?">Still<br>paying</h1>
+    <p class="lead">Find the subscriptions you forgot about. Export a statement from your bank or card, open it here, and see what keeps leaking out.</p>
+    <div class="row">
+      <button type="button" class="main choose">Choose a statement</button>
+      <button type="button" id="example">Try an example</button>
+    </div>
+    <p class="promise">Your statement is read in this browser. There is no upload, no bank login and no account.</p>
+  </div>
+  <div class="tap">
+    <svg viewBox="0 0 400 560" aria-hidden="true">
+      <g fill="none" stroke-linejoin="round">
+        <path stroke="var(--ink)" stroke-width="92" d="M72 206C64 96 124 54 200 54c84 0 136 50 136 118 0 98-136 88-136 196"/>
+        <path stroke="var(--steel)" stroke-width="78" d="M72 206C64 96 124 54 200 54c84 0 136 50 136 118 0 98-136 88-136 196"/>
+        <path stroke="var(--shine)" stroke-width="12" stroke-linecap="round" d="M58 168c2-70 52-134 142-134 90 0 150 56 156 128"/>
+      </g>
+      <g fill="var(--steel)" stroke="var(--ink)" stroke-width="7"><rect x="16" y="196" width="112" height="34" rx="9"/><rect x="142" y="352" width="116" height="36" rx="9"/></g>
+      <use href="#wheel" x="246" y="6" width="150" height="150"/>
+      <path class="drip" fill="var(--water)" stroke="var(--ink)" stroke-width="7" d="M200 392c22 34 34 50 34 68a34 34 0 0 1-68 0c0-18 12-34 34-68z"/>
+    </svg>
+    <button type="button" class="basin choose"><strong>Drop it here</strong><span>CSV, OFX or QFX, one or several</span></button>
+  </div>
+</main>
+
+<main id="result">
+  <header>
+    <p class="mark">Still paying?</p>
+    <p id="source"></p>
+    <div class="row">
+      <button type="button" class="quiet choose">Add a statement</button>
+      <button type="button" class="quiet" id="fix">Fix how it was read</button>
+      <button type="button" class="quiet" id="over">Start over</button>
+    </div>
+  </header>
+  <section id="lines">
+    <h2 id="headline" tabindex="-1"></h2>
+    <ul id="sure"></ul>
+    <section id="maybes"><h3>Maybe</h3><p>These repeat, but they look like bills or habits. They are not in the total.</p><ul id="maybe"></ul></section>
+    <section id="ended"><h3>Already stopped</h3><p>These used to repeat, then the charges ended.</p><ul id="stopped"></ul></section>
+    <p class="note">A yearly charge shows up only when the statements cover two of them, so 13 months or more is best.</p>
+  </section>
+  <aside aria-label="Totals and lists">
+    <div id="tank">
+      <div id="water"></div>
+      <p id="saved"></p>
+      <p id="running"></p>
+    </div>
+    <div class="take">
+      <button type="button" id="ics">Download reminders</button>
+      <p>A calendar file with a nudge 3 days before each charge you have not marked keep.</p>
+      <div class="row"><button type="button" id="copy">Copy cancel list</button><button type="button" id="save">Save the whole list</button></div>
+      <p>Your choices are gone when you close this page unless you save the list.</p>
+    </div>
+  </aside>
+</main>
+
+<div id="notice"><p id="status" role="status"></p><button type="button" id="hide">Hide</button></div>
+<input type="file" id="files" multiple accept=".csv,.txt,.tsv,.ofx,.qfx,text/csv" hidden>
+<dialog id="ask" aria-labelledby="ask-title"><form method="dialog"><h2 id="ask-title"></h2><p id="ask-text"></p><div id="ask-body"></div><div class="row" id="ask-buttons"></div></form></dialog>
+</body>
+</html>
